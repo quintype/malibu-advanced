@@ -339,23 +339,23 @@ export function buildRedesignedPdfHtml(data = {}) {
 @page { size: A4; margin: 0; }
 :root{
   --ink:#0F172A; --mute:#64748B; --line:#E2E8F0; --panel:#F8FAFC;
-  --accent:#4F46E5; --accent-bg:#EEF2FF; --navy:#0F172A; --sky:#A5B4FC;
+  --accent:#D97706; --accent-bg:#FEF3C7; --navy:#0F172A; --sky:#FCD34D;
   --good:#16A34A; --good-bg:#DCFCE7; --warn:#D97706; --warn-bg:#FEF3C7; --poor:#DC2626; --poor-bg:#FEE2E2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:0 18mm}
 .page:last-child, section.page:last-of-type { page-break-after: avoid; }
-.page::before{content:"";position:absolute;inset:0 0 auto 0;height:2mm;background:var(--accent)}
-.top{display:flex;justify-content:space-between;font-size:8.5pt;padding-top:11mm}
+.page::before{content:"";position:absolute;inset:0 0 auto 0;height:2.5mm;background:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;padding-top:11mm}
 .top b{font-weight:700}.top span{color:var(--mute)}
 .foot{position:absolute;left:18mm;right:18mm;bottom:8mm;border-top:1px solid var(--line);padding-top:3mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mute)}
-.bar{width:10mm;height:1.4mm;background:var(--accent);border-radius:1mm;margin:14mm 0 4mm}
+.bar{width:10mm;height:1.4mm;background:var(--accent);border-radius:2px;margin:14mm 0 4mm}
 h1{font-size:24pt;font-weight:800;letter-spacing:-.02em}
 .sub{font-size:9pt;color:var(--mute);margin-top:2mm}
 
 /* ---------- pill ---------- */
-.pill{display:inline-block;font-size:8pt;font-weight:700;padding:1mm 3mm;border-radius:99px}
+.pill{display:inline-block;font-size:7.5pt;font-weight:700;padding:0.8mm 2.6mm;border-radius:2px;letter-spacing:0.03em;text-transform:uppercase}
 .pass{color:var(--good);background:var(--good-bg)}.warn{color:var(--warn);background:var(--warn-bg)}.poor{color:var(--poor);background:var(--poor-bg)}
 
 /* ---------- page 1 ---------- */
@@ -365,12 +365,12 @@ h1{font-size:24pt;font-weight:800;letter-spacing:-.02em}
 .page1 h1{color:#fff;font-size:30pt;margin-top:9mm}
 .url{color:var(--sky);font-size:9pt;margin-top:2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .branch{color:var(--sky);font-size:9pt;margin-top:4mm}.branch strong{color:#fff}
-.verdict{margin-top:9mm;background:#fff;border:1px solid var(--line);border-radius:3.5mm;padding:4mm 5mm;display:flex;gap:4mm;align-items:center;color:var(--ink)}
+.verdict{margin-top:9mm;background:#fff;border:1px solid var(--line);border-radius:2px;padding:4mm 5mm;display:flex;gap:4mm;align-items:center;color:var(--ink)}
 .verdict .ic{width:9mm;height:9mm;border-radius:50%;background:var(--poor-bg);color:var(--poor);font-weight:800;display:grid;place-items:center}
 .verdict.warn .ic{background:var(--warn-bg);color:var(--warn)}.verdict.pass .ic{background:var(--good-bg);color:var(--good)}
 .verdict b{font-size:12pt}.verdict p{font-size:9pt;color:var(--mute);margin-top:1mm}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:8mm}
-.card{border-radius:4mm;padding:5mm;color:var(--ink)}
+.card{border-radius:2px;padding:5mm;color:var(--ink);border:1px solid var(--line)}
 .card.poor{background:var(--poor-bg)}.card.warn{background:var(--warn-bg)}.card.pass{background:var(--good-bg)}
 .card h3{font-size:12pt}.card .dev{font-size:8pt;color:var(--mute);margin-top:1mm}
 .score{display:flex;align-items:center;gap:4mm;margin:6mm 0 5mm}
@@ -388,13 +388,13 @@ h1{font-size:24pt;font-weight:800;letter-spacing:-.02em}
 .legend i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;margin-right:2mm;vertical-align:middle}
 
 /* ---------- page 2 ---------- */
-.trend{background:var(--panel);border:1px solid var(--line);border-radius:4mm;padding:5mm;margin-top:6mm}
-.empty-history{margin-top:12mm;padding:14mm 10mm;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:4mm;color:var(--mute);font-size:11pt}
+.trend{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5mm;margin-top:6mm}
+.empty-history{margin-top:12mm;padding:14mm 10mm;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:2px;color:var(--mute);font-size:11pt}
 .trend .hd{display:flex;justify-content:space-between;align-items:flex-start}
-.chip{background:var(--accent-bg);color:var(--accent);font-weight:700;font-size:10pt;padding:1.5mm 3.5mm;border-radius:2mm;margin-right:3mm}
+.chip{background:var(--accent-bg);color:var(--accent);font-weight:700;font-size:10pt;padding:1.5mm 3.5mm;border-radius:2px;margin-right:3mm}
 .trend .nm{font-size:9pt;color:var(--mute)}
 .trend .big{font-size:20pt;font-weight:800;text-align:right}.trend .delta{font-size:8.5pt;color:var(--mute);text-align:right}
-.track{position:relative;height:3mm;border-radius:2mm;margin:13mm 6mm 8mm;
+.track{position:relative;height:3mm;border-radius:2px;margin:13mm 6mm 8mm;
   background:linear-gradient(90deg,var(--good-bg) 0 var(--thr),var(--poor-bg) var(--thr) 100%)}
 .track .thr{position:absolute;left:var(--thr);top:-2mm;height:7mm;width:.3mm;background:var(--mute)}
 .track .thr em{position:absolute;top:-4.5mm;left:50%;transform:translateX(-50%);font-size:7.5pt;font-style:normal;color:var(--mute);white-space:nowrap}
@@ -408,13 +408,13 @@ h1{font-size:24pt;font-weight:800;letter-spacing:-.02em}
 /* ---------- page 3 ---------- */
 table{width:100%;border-collapse:separate;border-spacing:0;margin-top:7mm;font-size:10pt}
 th{background:var(--navy);color:#fff;font-size:7.5pt;letter-spacing:.04em;text-align:left;padding:3mm 3.5mm}
-th:first-child{border-radius:2mm 0 0 2mm}th:last-child{border-radius:0 2mm 2mm 0}
+th:first-child{border-radius:2px 0 0 2px}th:last-child{border-radius:0 2px 2px 0}
 td{padding:2.6mm 3.5mm}tbody tr:nth-child(odd) td{background:var(--panel)}
 td.m{color:var(--accent);font-weight:700}td.m span{color:var(--mute);font-weight:400;margin-left:3mm}
 td b{margin-right:2mm}td.t{color:var(--mute)}
 .note{font-size:8pt;color:var(--mute);margin-top:3mm}
 h2{font-size:13pt;margin:9mm 0 3mm}
-.find{border-radius:2.5mm;padding:3mm 4mm 3.2mm;margin-bottom:2.4mm;border-left:1.2mm solid}
+.find{border-radius:2px;padding:3mm 4mm 3.2mm;margin-bottom:2.4mm;border-left:1.5mm solid}
 .find.warn{background:var(--warn-bg);border-color:var(--warn)}.find.pass{background:var(--good-bg);border-color:var(--good)}.find.poor{background:var(--poor-bg);border-color:var(--poor)}
 .find{color:var(--ink)}.find b{font-size:10pt;color:var(--ink)}.find p{font-size:9pt;color:#475569;margin-top:1.2mm;line-height:1.4}
 </style></head><body>
@@ -422,7 +422,13 @@ h2{font-size:13pt;margin:9mm 0 3mm}
 <!-- ============ PAGE 1 : EXECUTIVE SUMMARY ============ -->
 <section class="page page1">
   <div class="hero"></div>
-  <div class="top"><b>Core Web Vitals Diagnostic Lab</b><span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span></div>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:6px">
+      <img src="https://cdn.prod.website-files.com/64819da6f9ae7ae6e232658c/66ed2342896c97c223a0a15c_256x256%20Quintype%20Logo.png" style="width:16px;height:16px;border-radius:2px;" alt="Logo" />
+      <b>Core Web Vitals Diagnostic Lab</b>
+    </div>
+    <span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span>
+  </div>
   <h1>Performance Audit</h1>
   <div class="url">${escapeHtml(url)}</div>
   <div class="branch">Branch&nbsp; ${escapeHtml(branchDisplay)} <span>·</span> <strong>Engineering Analysis:</strong> <strong>${escapeHtml(engineerDisplay)}</strong></div>
@@ -454,7 +460,13 @@ h2{font-size:13pt;margin:9mm 0 3mm}
 
 <!-- ============ PAGE 2 : CRUX FIELD TRENDS ============ -->
 <section class="page">
-  <div class="top"><b>Core Web Vitals Diagnostic Lab</b><span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span></div>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:6px">
+      <img src="https://cdn.prod.website-files.com/64819da6f9ae7ae6e232658c/66ed2342896c97c223a0a15c_256x256%20Quintype%20Logo.png" style="width:16px;height:16px;border-radius:2px;" alt="Logo" />
+      <b>Core Web Vitals Diagnostic Lab</b>
+    </div>
+    <span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span>
+  </div>
   <div class="bar"></div><h1>Field trends</h1>
   ${fieldTrendsHtml}
   <div class="foot"><span>Confidential</span><span>2 / 3</span></div>
@@ -462,7 +474,13 @@ h2{font-size:13pt;margin:9mm 0 3mm}
 
 <!-- ============ PAGE 3 : METRICS DETAIL + FINDINGS ============ -->
 <section class="page">
-  <div class="top"><b>Core Web Vitals Diagnostic Lab</b><span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span></div>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:6px">
+      <img src="https://cdn.prod.website-files.com/64819da6f9ae7ae6e232658c/66ed2342896c97c223a0a15c_256x256%20Quintype%20Logo.png" style="width:16px;height:16px;border-radius:2px;" alt="Logo" />
+      <b>Core Web Vitals Diagnostic Lab</b>
+    </div>
+    <span>${projectDisplay} · ${branchDisplay} · ${formattedDate}</span>
+  </div>
   <div class="bar"></div><h1>Metrics detail</h1>
   <div class="sub">Field data from real users (CrUX, 75th percentile)</div>
   <table>

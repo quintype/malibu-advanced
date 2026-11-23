@@ -11,6 +11,15 @@
 
 <body>
   <div class="report-container">
+    <div class="report-nav-bar">
+      <a href="/" class="report-back-btn" onclick="if (window.opener || history.length > 1) { history.back(); return false; }">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Back to Dashboard
+      </a>
+      <span class="report-nav-tag">Diagnostic Lab Report</span>
+    </div>
     <header>
       <div class="brand-row">
         <div class="brand-identity">
@@ -30,12 +39,13 @@
           <span>Date: {{AUDIT_DATE}}</span>
         </div>
       </div>
+      <div class="header-divider"></div>
       <div class="header-main-details">
         <h1 class="pdf-report-title">Performance Audit Report</h1>
         <div class="pdf-report-meta">
           <strong>Project:</strong> <span class="meta-val">{{PROJECT_PATH}}</span>
           <span class="meta-sep">|</span>
-          <strong>Branch:</strong> <span class="meta-val branch-pill" style="background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-family: monospace;">{{GIT_BRANCH}}</span>
+          <strong>Branch:</strong> <span class="meta-val branch-pill" style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-family: monospace;">{{GIT_BRANCH}}</span>
           <span class="meta-sep">|</span>
           <strong>URL:</strong> <a class="meta-link" href="{{AUDIT_URL}}" target="_blank">{{AUDIT_URL}}</a>
           {{REMOTE_DEPLOYMENT_META}}
@@ -108,10 +118,10 @@
             {{MOBILE_SCORE_DESC}}
           </p>
           <div class="metrics-toggle-container" style="margin-top: 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-            <h3 class="metrics-overview-title" style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #004b87; margin: 0;">CORE WEB VITALS OVERVIEW</h3>
-            <div class="metrics-toggle" style="display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; gap: 4px;">
-              <button class="metric-btn active" onclick="toggleMetricsView('mobile', 'local', this)" style="border: none; background: #ffffff; color: #004b87; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Lab Data (Branch: {{GIT_BRANCH}})</button>
-              <button class="metric-btn" onclick="toggleMetricsView('mobile', 'api', this)" style="border: none; background: transparent; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: all 0.2s;">Field Data (CrUX · {{CRUX_SCOPE_LABEL}})</button>
+            <h3 class="metrics-overview-title" style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f172a; margin: 0;">CORE WEB VITALS OVERVIEW</h3>
+            <div class="metrics-toggle" style="display: flex; background: #f1f5f9; padding: 4px; border-radius: 2px; gap: 4px;">
+              <button class="metric-btn active" onclick="toggleMetricsView('mobile', 'local', this)" style="border: none; background: #ffffff; color: #0f172a; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 6px 12px; border-radius: 2px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Lab Data (Branch: {{GIT_BRANCH}})</button>
+              <button class="metric-btn" onclick="toggleMetricsView('mobile', 'api', this)" style="border: none; background: transparent; padding: 6px 12px; border-radius: 2px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: all 0.2s;">Field Data (CrUX · {{CRUX_SCOPE_LABEL}})</button>
             </div>
           </div>
           <!-- MOBILE_METRICS_GRID -->
@@ -166,10 +176,10 @@
             {{DESKTOP_SCORE_DESC}}
           </p>
           <div class="metrics-toggle-container" style="margin-top: 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-            <h3 class="metrics-overview-title" style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #004b87; margin: 0;">CORE WEB VITALS OVERVIEW</h3>
-            <div class="metrics-toggle" style="display: flex; background: #f1f5f9; padding: 4px; border-radius: 8px; gap: 4px;">
-              <button class="metric-btn active" onclick="toggleMetricsView('desktop', 'local', this)" style="border: none; background: #ffffff; color: #004b87; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Lab Data (Branch: {{GIT_BRANCH}})</button>
-              <button class="metric-btn" onclick="toggleMetricsView('desktop', 'api', this)" style="border: none; background: transparent; padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: all 0.2s;">Field Data (CrUX · {{CRUX_SCOPE_LABEL}})</button>
+            <h3 class="metrics-overview-title" style="font-size: 0.85rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #0f172a; margin: 0;">CORE WEB VITALS OVERVIEW</h3>
+            <div class="metrics-toggle" style="display: flex; background: #f1f5f9; padding: 4px; border-radius: 2px; gap: 4px;">
+              <button class="metric-btn active" onclick="toggleMetricsView('desktop', 'local', this)" style="border: none; background: #ffffff; color: #0f172a; box-shadow: 0 2px 5px rgba(0,0,0,0.05); padding: 6px 12px; border-radius: 2px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Lab Data (Branch: {{GIT_BRANCH}})</button>
+              <button class="metric-btn" onclick="toggleMetricsView('desktop', 'api', this)" style="border: none; background: transparent; padding: 6px 12px; border-radius: 2px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: all 0.2s;">Field Data (CrUX · {{CRUX_SCOPE_LABEL}})</button>
             </div>
           </div>
           <!-- DESKTOP_METRICS_GRID -->
@@ -479,8 +489,8 @@
         b.style.boxShadow = 'none';
       });
       btn.classList.add('active');
-      btn.style.backgroundColor = '#ffffff';
-      btn.style.color = '#004b87';
+      btn.style.backgroundColor = '#0f172a';
+      btn.style.color = '#ffffff';
       btn.style.boxShadow = '0 2px 5px rgba(0,0,0,0.05)';
 
       // Toggle Grids

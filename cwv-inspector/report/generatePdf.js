@@ -296,7 +296,7 @@ function renderFixDiffHtml(fix) {
 function renderHowToVerifyHtml(howToVerify) {
   if (!howToVerify) return '';
   return `
-    <div class="fix-verify-container" style="margin-top: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #166534;">
+    <div class="fix-verify-container" style="margin-top: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 2px; padding: 10px 14px; font-size: 12px; color: #166534;">
       <div style="font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
         <span style="display: flex; align-items: center; gap: 6px;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -304,11 +304,11 @@ function renderHowToVerifyHtml(howToVerify) {
           </svg>
           How to Verify Fix
         </span>
-        <span style="font-size: 11px; font-weight: normal; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 4px;">
+        <span style="font-size: 11px; font-weight: normal; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 2px;">
           ${escapeHtml(howToVerify.method || 'Audit Verification')}
         </span>
       </div>
-      ${howToVerify.command ? `<div style="font-family: monospace; background: #ffffff; border: 1px solid #dcfce7; padding: 6px 10px; border-radius: 4px; margin-bottom: 6px; color: #14532d; font-size: 11px;">${escapeHtml(howToVerify.command)}</div>` : ''}
+      ${howToVerify.command ? `<div style="font-family: monospace; background: #ffffff; border: 1px solid #dcfce7; padding: 6px 10px; border-radius: 2px; margin-bottom: 6px; color: #14532d; font-size: 11px;">${escapeHtml(howToVerify.command)}</div>` : ''}
       ${howToVerify.expectedChange ? `<div style="color: #15803d; line-height: 1.4; font-size: 11px;"><strong>Expected Result:</strong> ${escapeHtml(howToVerify.expectedChange)}</div>` : ''}
     </div>
   `;
@@ -347,7 +347,7 @@ function buildMetricGridHtml(lcp, cls, tbt, isLocal = false, branchName = '', cr
               </svg>
             </div>
             <div class="metric-title-group">
-              <span class="metric-fullname">Largest Contentful Paint (LCP)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 6px; border-radius: 4px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
+              <span class="metric-fullname">Largest Contentful Paint (LCP)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 2px 6px; border-radius: 2px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
               <span class="metric-desc-text">${isLocal ? 'Measures loading performance.' : (cruxScopeTag ? `Real-user loading speed (${escapeHtml(cruxScopeTag)}).` : 'Measures loading performance.')}</span>
             </div>
           </div>
@@ -373,7 +373,7 @@ function buildMetricGridHtml(lcp, cls, tbt, isLocal = false, branchName = '', cr
               </svg>
             </div>
             <div class="metric-title-group">
-              <span class="metric-fullname">Cumulative Layout Shift (CLS)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 6px; border-radius: 4px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
+              <span class="metric-fullname">Cumulative Layout Shift (CLS)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 2px 6px; border-radius: 2px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
               <span class="metric-desc-text">${isLocal ? 'Measures visual stability.' : (cruxScopeTag ? `Visual stability (${escapeHtml(cruxScopeTag)}).` : 'Measures visual stability.')}</span>
             </div>
           </div>
@@ -399,7 +399,7 @@ function buildMetricGridHtml(lcp, cls, tbt, isLocal = false, branchName = '', cr
               </svg>
             </div>
             <div class="metric-title-group">
-              <span class="metric-fullname">Total Blocking Time (TBT)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 6px; border-radius: 4px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
+              <span class="metric-fullname">Total Blocking Time (TBT)${!isLocal && cruxScopeTag ? ` <span class="scope-tag" style="margin-left: 6px; font-size: 0.65rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 2px 6px; border-radius: 2px; font-family: monospace;">${escapeHtml(cruxScopeTag)}</span>` : ''}</span>
               <span class="metric-desc-text">${isLocal ? 'Measures responsiveness.' : (cruxScopeTag ? `Responsiveness (${escapeHtml(cruxScopeTag)}).` : 'Measures responsiveness.')}</span>
             </div>
           </div>
@@ -451,26 +451,26 @@ export async function generateReport(compiledResult, options = {}) {
       ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>'
       : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>';
     return `
-      <div class="emulation-config-bar" style="margin: 8px 0 12px 0; padding: 10px 16px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1px solid #e2e8f0; border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 0.72rem; color: #475569;">
+      <div class="emulation-config-bar" style="margin: 8px 0 12px 0; padding: 10px 16px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1px solid #e2e8f0; border-radius: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 0.72rem; color: #475569;">
         <span style="display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #0f172a; font-size: 0.73rem;">
           ${deviceIcon}
           Test Configuration
         </span>
         <span style="color: #cbd5e1;">|</span>
         <span style="display: inline-flex; align-items: center; gap: 4px;">
-          <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.viewport}</span>
+          <span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.viewport}</span>
           <span style="color: #94a3b8;">@</span>
-          <span style="background: #f0fdf4; color: #166534; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.deviceScaleFactor}x DPR</span>
+          <span style="background: #f0fdf4; color: #166534; padding: 2px 6px; border-radius: 2px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.deviceScaleFactor}x DPR</span>
         </span>
         <span style="color: #cbd5e1;">|</span>
         <span style="display: inline-flex; align-items: center; gap: 4px;">
           <span style="font-weight: 600; color: #64748b;">Network:</span>
-          <span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 5px; font-weight: 600; font-family: monospace; font-size: 0.7rem;">${config.throttlingProfile}</span>
+          <span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 2px; font-weight: 600; font-family: monospace; font-size: 0.7rem;">${config.throttlingProfile}</span>
         </span>
         <span style="color: #cbd5e1;">|</span>
         <span style="display: inline-flex; align-items: center; gap: 4px;">
           <span style="font-weight: 600; color: #64748b;">CPU:</span>
-          <span style="background: ${isMobile ? '#fce7f3' : '#f0fdf4'}; color: ${isMobile ? '#9d174d' : '#166534'}; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.cpuSlowdown}</span>
+          <span style="background: ${isMobile ? '#fce7f3' : '#f0fdf4'}; color: ${isMobile ? '#9d174d' : '#166534'}; padding: 2px 6px; border-radius: 2px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">${config.cpuSlowdown}</span>
         </span>
         <span style="color: #cbd5e1;">|</span>
         <span style="display: inline-flex; align-items: center; gap: 4px;">
@@ -479,7 +479,7 @@ export async function generateReport(compiledResult, options = {}) {
         </span>
         <span style="color: #cbd5e1;">|</span>
         <span style="display: inline-flex; align-items: center; gap: 4px;">
-          <span style="background: #ede9fe; color: #5b21b6; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">Lighthouse v${emulationConfig.lighthouseVersion}</span>
+          <span style="background: #ede9fe; color: #5b21b6; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-family: monospace; font-size: 0.7rem;">Lighthouse v${emulationConfig.lighthouseVersion}</span>
           <span style="color: #94a3b8; font-size: 0.65rem; font-style: italic;">(${config.configSource.includes('Default') ? 'Default Config' : 'Custom'})</span>
         </span>
       </div>`;
@@ -862,7 +862,7 @@ export async function generateReport(compiledResult, options = {}) {
   let accordionsHtml = '';
   if (compiledResult.issues.length === 0) {
     accordionsHtml = `
-      <div style="text-align: center; padding: 48px; color: var(--text-muted); background-color: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-color);">
+      <div style="text-align: center; padding: 48px; color: var(--text-muted); background-color: var(--bg-card); border-radius: 2px; border: 1px solid var(--border-color);">
         No issues detected! Your codebase matches the best-practice rules.
       </div>
     `;
@@ -962,7 +962,7 @@ export async function generateReport(compiledResult, options = {}) {
             <div style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px;">INP Correlation Evidence</div>
             ${issue.selector ? `
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 4px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
+              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 2px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
             </div>` : ''}
             ${issue.device ? `
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
@@ -984,7 +984,7 @@ export async function generateReport(compiledResult, options = {}) {
           <div class="correlation-info" style="margin-top: 12px; border-top: 1px dashed var(--border-color); padding-top: 12px;">
             <div style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px;">CLS Correlation Evidence</div>
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 4px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
+              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 2px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
             </div>
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
               <strong>Tested Device:</strong> <span style="color: var(--text-secondary);">${escapeHtml(issue.device)}</span>
@@ -994,7 +994,7 @@ export async function generateReport(compiledResult, options = {}) {
             </div>
             ${issue.snippet ? `
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>HTML Snippet:</strong> <code style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 4px; color: #f59e0b; display: block; margin-top: 4px; white-space: pre-wrap; font-family: monospace; font-size: 0.78rem;">${escapeHtml(issue.snippet)}</code>
+              <strong>HTML Snippet:</strong> <code style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 2px; color: #f59e0b; display: block; margin-top: 4px; white-space: pre-wrap; font-family: monospace; font-size: 0.78rem;">${escapeHtml(issue.snippet)}</code>
             </div>` : ''}
             ${issue.staticRule ? `
             <div style="font-size: 0.82rem; margin-top: 6px; color: #10b981; font-weight: 600;">
@@ -1023,7 +1023,7 @@ export async function generateReport(compiledResult, options = {}) {
           <div class="correlation-info" style="margin-top: 12px; border-top: 1px dashed var(--border-color); padding-top: 12px;">
             <div style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 6px;">CLS Correlation Info</div>
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 4px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
+              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 2px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
             </div>
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
               <strong>Tested Device:</strong> <span style="color: var(--text-secondary);">${escapeHtml(issue.device)}</span>
@@ -1068,16 +1068,16 @@ export async function generateReport(compiledResult, options = {}) {
               <em>This data was captured by an unthrottled diagnostic observer because Lighthouse failed to attribute nodes.</em>
             </div>
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 4px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
+              <strong>DOM Selector:</strong> <code style="background-color: var(--bg-body); padding: 2px 6px; border-radius: 2px; color: #f43f5e;">${escapeHtml(issue.selector)}</code>
             </div>
             ${issue.snippet ? `
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
-              <strong>HTML Snippet:</strong> <code style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 4px; color: #f59e0b; display: block; margin-top: 4px; white-space: pre-wrap; font-family: monospace; font-size: 0.78rem;">${escapeHtml(issue.snippet)}</code>
+              <strong>HTML Snippet:</strong> <code style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 2px; color: #f59e0b; display: block; margin-top: 4px; white-space: pre-wrap; font-family: monospace; font-size: 0.78rem;">${escapeHtml(issue.snippet)}</code>
             </div>` : ''}
             ${issue.previousRect && issue.currentRect ? `
             <div style="font-size: 0.82rem; margin-bottom: 4px;">
               <strong>Bounding Box (Before -> After):</strong>
-              <div style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 4px; font-family: monospace; font-size: 0.78rem; margin-top: 4px;">
+              <div style="background-color: var(--bg-body); padding: 4px 8px; border-radius: 2px; font-family: monospace; font-size: 0.78rem; margin-top: 4px;">
                 X: ${issue.previousRect.x.toFixed(1)} -> ${issue.currentRect.x.toFixed(1)}<br>
                 Y: ${issue.previousRect.y.toFixed(1)} -> ${issue.currentRect.y.toFixed(1)}<br>
                 Width: ${issue.previousRect.width.toFixed(1)} -> ${issue.currentRect.width.toFixed(1)}<br>
@@ -1198,29 +1198,29 @@ export async function generateReport(compiledResult, options = {}) {
               </svg>
               CrUX Historical Trend (Past 6 Months)
             </h3>
-            <span style="font-size: 0.72rem; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 4px; font-family: monospace;">Scope: ${escapeHtml(historyScopeLabel)}</span>
+            <span style="font-size: 0.72rem; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 2px; font-family: monospace;">Scope: ${escapeHtml(historyScopeLabel)}</span>
           </div>
           <p style="margin-top: 6px; font-size: 0.82rem; color: #64748b;">
             Real-world Chrome performance data ${isHistoryUrl ? 'specifically for this article URL' : 'across the entire domain'} over the previous ${historyPoints.length} collection periods.
           </p>
           ${isCruxOrigin && isHistoryUrl ? `
-          <div style="margin-top: 10px; padding: 8px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 0.78rem; color: #1e40af; display: flex; align-items: center; gap: 8px;">
+          <div style="margin-top: 10px; padding: 8px 12px; background: #fef3c7; border: 1px solid #fde68a; border-radius: 2px; font-size: 0.78rem; color: #0f172a; display: flex; align-items: center; gap: 8px;">
             <span>ℹ️</span>
             <span><strong>Scope Distinction:</strong> The overview card above displays <strong>Domain-level aggregate</strong> data (${escapeHtml(cruxOriginDomain || 'site-wide')}), while these trend charts display <strong>Article-level</strong> history specific to this article URL.</span>
           </div>` : ''}
         </div>
         <div class="crux-subcharts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px;">
           <!-- Card 1: LCP -->
-          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
               <div>
                 <div style="font-size: 0.88rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
-                  <span style="width: 8px; height: 8px; background: #3b82f6; border-radius: 50%; display: inline-block;"></span>
+                  <span style="width: 8px; height: 8px; background: #d97706; border-radius: 50%; display: inline-block;"></span>
                   Largest Contentful Paint (LCP)
                 </div>
                 <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">Good: ≤ ${config.thresholds.lcp / 1000}s | Needs Imp: ≤ ${config.thresholds.lcpNeedsImprovement / 1000}s</div>
               </div>
-              <div id="latest-lcp-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #eff6ff; color: #1d4ed8; font-family: monospace;"></div>
+              <div id="latest-lcp-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 2px; background: #fef3c7; color: #b45309; font-family: monospace;"></div>
             </div>
             <div style="position: relative; height: 210px; width: 100%;">
               <canvas id="cruxLcpChart"></canvas>
@@ -1228,7 +1228,7 @@ export async function generateReport(compiledResult, options = {}) {
           </div>
 
           <!-- Card 2: INP -->
-          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
               <div>
                 <div style="font-size: 0.88rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
@@ -1237,7 +1237,7 @@ export async function generateReport(compiledResult, options = {}) {
                 </div>
                 <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">Good: ≤ ${config.thresholds.inp}ms | Needs Imp: ≤ ${config.thresholds.inpNeedsImprovement}ms</div>
               </div>
-              <div id="latest-inp-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #ecfdf5; color: #047857; font-family: monospace;"></div>
+              <div id="latest-inp-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 2px; background: #ecfdf5; color: #047857; font-family: monospace;"></div>
             </div>
             <div style="position: relative; height: 210px; width: 100%;">
               <canvas id="cruxInpChart"></canvas>
@@ -1245,7 +1245,7 @@ export async function generateReport(compiledResult, options = {}) {
           </div>
 
           <!-- Card 3: CLS -->
-          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+          <div class="crux-trend-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
               <div>
                 <div style="font-size: 0.88rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
@@ -1254,7 +1254,7 @@ export async function generateReport(compiledResult, options = {}) {
                 </div>
                 <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">Good: ≤ ${config.thresholds.cls} | Needs Imp: ≤ ${config.thresholds.clsNeedsImprovement}</div>
               </div>
-              <div id="latest-cls-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: #fffbeb; color: #b45309; font-family: monospace;"></div>
+              <div id="latest-cls-badge" style="font-size: 0.8rem; font-weight: 800; padding: 2px 8px; border-radius: 2px; background: #fffbeb; color: #b45309; font-family: monospace;"></div>
             </div>
             <div style="position: relative; height: 210px; width: 100%;">
               <canvas id="cruxClsChart"></canvas>
@@ -1383,12 +1383,12 @@ export async function generateReport(compiledResult, options = {}) {
                     {
                       label: 'LCP p75 (ms)',
                       data: lcpData,
-                      borderColor: '#3b82f6',
+                      borderColor: '#d97706',
                       backgroundColor: 'rgba(59, 130, 246, 0.08)',
                       tension: 0.25,
                       fill: true,
                       pointRadius: 4,
-                      pointBackgroundColor: '#3b82f6'
+                      pointBackgroundColor: '#d97706'
                     },
                     {
                       label: 'Good Threshold (${config.thresholds.lcp}ms)',
@@ -1490,7 +1490,7 @@ export async function generateReport(compiledResult, options = {}) {
             CrUX Historical Trend (Past 6 Months)
           </h3>
           <p>LCP, INP, and CLS scores over previous 28-day collection periods.</p>
-          <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 18px 20px; margin-top: 14px; display: flex; align-items: flex-start; gap: 14px;">
+          <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 2px; padding: 18px 20px; margin-top: 14px; display: flex; align-items: flex-start; gap: 14px;">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -1523,7 +1523,7 @@ export async function generateReport(compiledResult, options = {}) {
     .replace(/{{GIT_BRANCH}}/g, escapeHtml(gitBranch))
     .replace(/{{AUDIT_DATE}}/g, formattedDate)
     .replace(/{{AUDIT_URL}}/g, options.url || 'No URL specified (Static scan only)')
-    .replace(/{{REMOTE_DEPLOYMENT_META}}/g, options.remoteDeployment && options.remoteDeployment.deploymentId ? ` <span class="meta-sep">|</span> <strong>Live Deployment:</strong> <span class="meta-val" style="background: #f0fdf4; color: #166534; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-family: monospace;">Build #${escapeHtml(options.remoteDeployment.deploymentId)}${options.remoteDeployment.commit ? ` (${escapeHtml(options.remoteDeployment.commit.substring(0, 7))})` : ''}</span>` : '')
+    .replace(/{{REMOTE_DEPLOYMENT_META}}/g, options.remoteDeployment && options.remoteDeployment.deploymentId ? ` <span class="meta-sep">|</span> <strong>Live Deployment:</strong> <span class="meta-val" style="background: #f0fdf4; color: #166534; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-family: monospace;">Build #${escapeHtml(options.remoteDeployment.deploymentId)}${options.remoteDeployment.commit ? ` (${escapeHtml(options.remoteDeployment.commit.substring(0, 7))})` : ''}</span>` : '')
     .replace(/{{ENGINEER_NAME}}/g, escapeHtml(options.engineer))
     .replace(/{{SUMMARY_HIGH}}/g, compiledResult.summary.high)
     .replace(/{{SUMMARY_MEDIUM}}/g, compiledResult.summary.medium)
@@ -1884,7 +1884,7 @@ export async function generateReport(compiledResult, options = {}) {
     if (compiledResult.issues && compiledResult.issues.length > 0) {
       const highIssues = compiledResult.issues.filter(i => (i.severity || '').toLowerCase() === 'high').length;
       dynamicFindings.push({
-        color: highIssues > 0 ? '#ef4444' : '#0284c7',
+        color: highIssues > 0 ? '#ef4444' : '#92400e',
         cls: highIssues > 0 ? 'poor' : 'warn',
         title: `Static & Code Audit Flagged ${compiledResult.issues.length} Pattern(s)`,
         desc: `${highIssues} high-severity issue(s) detected. Review the detailed findings table and AI code fix recommendations below.`

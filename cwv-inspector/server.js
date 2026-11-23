@@ -6,6 +6,7 @@ import { spawn, exec, execSync } from 'child_process';
 import { CopilotService } from './services/copilotService.js';
 import { analyzeIssueWithCopilot, enrichAuditWithCopilot, readIssueSourceExcerpt } from './analyzers/aiAdvisor.js';
 import { httpGet } from './utils/httpGet.js';
+import { authenticateRequest, listAllUsers, updateUserStatus, updateUserProfile, reRequestAccess, updateUserRole, addAdminByEmail } from './services/authService.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -15,6 +16,7 @@ const MIME_TYPES = {
   '.html': 'text/html',
   '.css': 'text/css',
   '.js': 'text/javascript',
+  '.jsx': 'text/javascript',
   '.json': 'application/json',
   '.pdf': 'application/pdf',
   '.png': 'image/png',
@@ -37,9 +39,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Allow top-level browser navigations (e.g. following links or OAuth redirects from Google/Supabase)
+  const isNavigating = req.method === 'GET' && (req.headers['sec-fetch-mode'] === 'navigate' || req.headers['sec-fetch-dest'] === 'document');
+
   // 2. Enforce local-origin access control: block non-local or opaque origins
   const origin = req.headers.origin;
-  if (origin) {
+  if (origin && !isNavigating) {
     if (origin === 'null') {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: 'Forbidden: Null or opaque origin is not permitted' }));
@@ -60,7 +65,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 3. Block cross-site requests via Sec-Fetch-Site (modern browsers)
-  if (req.headers['sec-fetch-site'] === 'cross-site') {
+  if (req.headers['sec-fetch-site'] === 'cross-site' && !isNavigating) {
     res.writeHead(403, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ success: false, error: 'Forbidden: Cross-site request blocked' }));
     return;
@@ -80,6 +85,171 @@ const server = http.createServer(async (req, res) => {
   const decodedUrl = decodeURIComponent(req.url);
   const parsedUrl = new URL(decodedUrl, `http://localhost:${currentPort}`);
   const pathname = parsedUrl.pathname;
+
+  // 1. Auth & User Access Endpoints
+  if (pathname === '/api/auth/me') {
+    const isReRequest = parsedUrl.searchParams.get('re_request') === 'true';
+    const auth = await authenticateRequest(req, { reRequest: isReRequest });
+    if (!auth.authenticated) {
+      sendJsonResponse(res, 401, { success: false, error: auth.error });
+      return;
+    }
+    sendJsonResponse(res, 200, { success: true, user: auth.user, access: auth.access });
+    return;
+  }
+
+  // Explicit Request Access Endpoint (for users re-requesting access after being revoked / denied)
+  if (pathname === '/api/auth/request-access' && req.method === 'POST') {
+    const auth = await authenticateRequest(req);
+    if (!auth.authenticated) {
+      sendJsonResponse(res, 401, { success: false, error: auth.error });
+      return;
+    }
+    try {
+      const updated = await reRequestAccess(auth.user.id);
+      sendJsonResponse(res, 200, { success: true, access: updated });
+    } catch (err) {
+      sendJsonResponse(res, 500, { success: false, error: err.message });
+    }
+    return;
+  }
+
+  // Profile Update Endpoint
+  if (pathname === '/api/profile' && req.method === 'POST') {
+    const auth = await authenticateRequest(req);
+    if (!auth.authenticated) {
+      sendJsonResponse(res, 401, { success: false, error: auth.error });
+      return;
+    }
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', async () => {
+      try {
+        const payload = JSON.parse(body || '{}');
+        const updated = await updateUserProfile(auth.user.id, { name: payload.name });
+        sendJsonResponse(res, 200, { success: true, user: updated });
+      } catch (err) {
+        sendJsonResponse(res, 500, { success: false, error: err.message });
+      }
+    });
+    return;
+  }
+
+  // 2. Admin Management Endpoints (requires role === 'admin' AND status === 'approved')
+  if (pathname.startsWith('/api/admin/')) {
+    const auth = await authenticateRequest(req);
+    if (!auth.authenticated) {
+      sendJsonResponse(res, 401, { success: false, error: auth.error });
+      return;
+    }
+    if (auth.access?.role !== 'admin' || auth.access?.status !== 'approved') {
+      sendJsonResponse(res, 403, { success: false, error: 'Forbidden: Administrator privileges required' });
+      return;
+    }
+
+    if (pathname === '/api/admin/users' && req.method === 'GET') {
+      try {
+        const users = await listAllUsers();
+        sendJsonResponse(res, 200, { success: true, users });
+      } catch (err) {
+        sendJsonResponse(res, 500, { success: false, error: err.message });
+      }
+      return;
+    }
+
+    if (['/api/admin/approve', '/api/admin/reject', '/api/admin/revoke'].includes(pathname) && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          if (!payload.userId) {
+            sendJsonResponse(res, 400, { success: false, error: 'Missing userId parameter' });
+            return;
+          }
+          const newStatus = pathname === '/api/admin/approve' ? 'approved' : 'rejected';
+          const updated = await updateUserStatus(payload.userId, newStatus);
+          sendJsonResponse(res, 200, { success: true, user: updated });
+        } catch (err) {
+          sendJsonResponse(res, 500, { success: false, error: err.message });
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/admin/role' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          if (!payload.userId || !payload.role) {
+            sendJsonResponse(res, 400, { success: false, error: 'Missing userId or role parameter' });
+            return;
+          }
+          const updated = await updateUserRole(payload.userId, payload.role);
+          sendJsonResponse(res, 200, { success: true, user: updated });
+        } catch (err) {
+          sendJsonResponse(res, 500, { success: false, error: err.message });
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/admin/add-admin' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          if (!payload.email) {
+            sendJsonResponse(res, 400, { success: false, error: 'Missing email parameter' });
+            return;
+          }
+          const result = await addAdminByEmail(payload.email);
+          sendJsonResponse(res, 200, { success: true, result });
+        } catch (err) {
+          sendJsonResponse(res, 500, { success: false, error: err.message });
+        }
+      });
+      return;
+    }
+
+    sendJsonResponse(res, 404, { success: false, error: 'Not Found' });
+    return;
+  }
+
+  // 3. Protect all core CWV routes & APIs
+  const PROTECTED_CWV_ROUTES = [
+    '/run-audit',
+    '/reports-view',
+    '/api/projects',
+    '/api/reports',
+    '/api/select-folder',
+    '/api/check-deployment',
+    '/api/ai-advice',
+    '/api/enrich-report'
+  ];
+
+  if (process.env.NODE_ENV !== 'test' && PROTECTED_CWV_ROUTES.includes(pathname)) {
+    const auth = await authenticateRequest(req);
+    if (!auth.authenticated) {
+      if (pathname === '/reports-view') {
+        res.writeHead(302, { Location: '/login?redirect=' + encodeURIComponent(req.url) });
+        res.end();
+        return;
+      }
+      sendJsonResponse(res, 401, { success: false, error: auth.error || 'Authentication required' });
+      return;
+    }
+    if (auth.access?.status !== 'approved') {
+      sendJsonResponse(res, 403, {
+        success: false,
+        error: `Forbidden: Access status is "${auth.access?.status || 'pending'}". Administrator approval required.`
+      });
+      return;
+    }
+  }
 
   // Handle run-audit EventSource stream
   if (pathname === '/run-audit') {
@@ -752,7 +922,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   // Serve static dashboard assets from cwv-inspector/dashboard/
-  let targetPath = pathname === '/' || pathname === '/index.html' ? '/index.html' : pathname;
+  const SPA_ROUTES = ['/', '/login', '/reports', '/profile', '/admin', '/help', '/index.html'];
+  let targetPath = SPA_ROUTES.includes(pathname) ? '/index.html' : pathname;
   const localFilePath = path.join(__dirname, 'dashboard', targetPath);
 
   if (fs.existsSync(localFilePath) && fs.statSync(localFilePath).isFile()) {
