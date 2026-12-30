@@ -6,7 +6,7 @@ module.exports = {
     "plugin:jest/recommended",
     "plugin:prettier/recommended",
   ],
-  plugins: ["react", "standard", "jest"],
+  plugins: ["react", "jest"],
   env: {
     node: true,
     commonjs: true,
@@ -26,7 +26,7 @@ module.exports = {
   },
   settings: {
     react: {
-      version: "16.2",
+      version: "18.3",
     },
   },
 };

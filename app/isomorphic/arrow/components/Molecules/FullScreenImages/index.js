@@ -6,7 +6,7 @@ import "./fullscreenimages.scss";
 import { Loading } from "../../Svgs/Loading/loading";
 import { HyperLink } from "../../Atoms/Hyperlink";
 
-const Lightbox = lazy(() => import("react-image-lightbox"));
+const Lightbox = lazy(() => import("yet-another-react-lightbox"));
 
 export const FullScreenImages = ({ imageSlug = "", template, element = {}, props }) => {
   const cdnImage = useSelector((state) => get(state, ["qt", "config", "cdn-image"]));
@@ -14,31 +14,18 @@ export const FullScreenImages = ({ imageSlug = "", template, element = {}, props
   const [isOpen, handleOpen] = useState(false);
   const deviceWidth = get(global, ["innerWidth"], 0);
 
-  const hyperlinks = get(element, ["story-elements"], []).map((image) => image.hyperlink);
+  const storyElements = get(element, ["story-elements"], []);
+  const hyperlinks = storyElements.map((image) => image.hyperlink);
 
-  let imageUrlList = [];
-  if (!imageSlug) {
-    imageUrlList = get(element, ["story-elements"], []).map(
-      (image) => `//${cdnImage}/${image["image-s3-key"]}?w=${deviceWidth}`
-    );
-  }
+  const slides = imageSlug
+    ? [{ src: `//${cdnImage}/${imageSlug}?w=${deviceWidth}` }]
+    : storyElements.map((image) => ({ src: `//${cdnImage}/${image["image-s3-key"]}?w=${deviceWidth}` }));
 
-  const onClickHandler = (index) => {
+  const onClickHandler = (index = 0) => {
     handleOpen(true);
-    handleImage(index);
+    handleImage(typeof index === "number" ? index : 0);
   };
   const onClickKey = imageSlug ? "onClick" : "onClickHandler";
-
-  const imageUrlListLength = imageUrlList.length;
-  const onMoveNext = (imageUrlListLength) => {
-    const next = (photoIndex + 1) % imageUrlListLength;
-    handleImage(next);
-  };
-
-  const onMovePrev = (imageUrlListLength) => {
-    const prev = (photoIndex + imageUrlListLength - 1) % imageUrlListLength;
-    handleImage(prev);
-  };
 
   const onClose = () => {
     handleImage(0);
@@ -47,24 +34,12 @@ export const FullScreenImages = ({ imageSlug = "", template, element = {}, props
 
   const getHyperLink = () => {
     if (element.hyperlink || hyperlinks[photoIndex]) {
-      return <HyperLink hyperLink={element.hyperlink || hyperlinks[photoIndex]} />;
+      return <HyperLink key="arr-hyperlink" hyperLink={element.hyperlink || hyperlinks[photoIndex]} />;
     }
     return null;
   };
 
-  const lightboxProps = imageSlug
-    ? {
-        mainSrc: `//${cdnImage}/${imageSlug}?w=${deviceWidth}`,
-        toolbarButtons: [getHyperLink()],
-      }
-    : {
-        mainSrc: imageUrlList[photoIndex],
-        nextSrc: imageUrlList[(photoIndex + 1) % imageUrlListLength],
-        prevSrc: imageUrlList[(photoIndex + imageUrlListLength - 1) % imageUrlListLength],
-        onMoveNextRequest: () => onMoveNext(imageUrlListLength),
-        onMovePrevRequest: () => onMovePrev(imageUrlListLength),
-        toolbarButtons: [getHyperLink()],
-      };
+  const hyperLinkButton = getHyperLink();
 
   const LoadingScreen = () => {
     return (
@@ -82,7 +57,15 @@ export const FullScreenImages = ({ imageSlug = "", template, element = {}, props
       })}
       {isOpen ? (
         <Suspense fallback={<LoadingScreen />}>
-          <Lightbox wrapperClassName="arr--image-lightbox" onCloseRequest={onClose} {...lightboxProps} />
+          <Lightbox
+            open={isOpen}
+            close={onClose}
+            index={photoIndex}
+            slides={slides}
+            on={{ view: ({ index }) => handleImage(index) }}
+            toolbar={{ buttons: hyperLinkButton ? [hyperLinkButton, "close"] : ["close"] }}
+            className="arr--image-lightbox"
+          />
         </Suspense>
       ) : null}
     </div>

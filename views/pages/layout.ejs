@@ -106,8 +106,7 @@
       <%_ if(enableAds && pageType !== 'user-login') { _%>
         <div id='top-ad'><%- topad -%></div>
       <%_ } _%>
-      <div id="container"><%_ if(contentTemplate) { _%><%- include(contentTemplate) -%><%_ }else { _%><%- content %><%_ } _%>
-        </div>
+      <div id="container"><%_ if(contentTemplate) { _%><%- include(contentTemplate) -%><%_ }else { _%><%- content %><%_ } _%></div>
       <%_ if(pageType !== 'user-login' && metadataFooter) {%>
         <footer id="footer" class="footer-wrapper"><%- footer %></footer>
       <% } %>
@@ -116,14 +115,6 @@
     <%_ if(disableAjaxNavigation) { _%>
       <script type="text/javascript">window.disableAjaxNavigation = true;</script>
     <%_ } _%>
-    <script>
-      if(!window.fetch || !window.Array.prototype.map || !window.Promise || !window.URLSearchParams || !window.IntersectionObserver || !window.Set) {
-        s = document.createElement('script');
-        s.type = 'text/javascript';
-        s.src = 'https://cdn.polyfill.io/v2/polyfill.min.js?features=default,IntersectionObserver,fetch';
-        document.getElementsByTagName('head')[0].appendChild(s);
-      }
-    </script>
     <script type="text/javascript">
       <%- fontJsContent %>
       window.loadFonts(<%- serialize(fontFace.preloadFonts, {isJSON: true}) %>, 'fonts-loaded');
@@ -139,6 +130,6 @@
       <% if (isGaEnable) { %>
         <%- include ("./partials/ga") -%>
       <% } %>
-    <script type="text/javascript" src="<%= assetPath("app.js") %>" id="app-js" async></script>
+    <script type="text/javascript" src="<%= assetPath("app.js") %>" id="app-js" crossorigin="anonymous" async></script>
    </body>
 </html>
